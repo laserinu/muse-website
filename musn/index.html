@@ -52,7 +52,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 <div class="hero">
 <img class="mark" src="musn-logo-200.svg" alt="MuseLinu ($MUSN) logo — two mascot characters" width="140" height="140">
 <div>
-<p><strong>Live on all four chains — token + pools in one deploy per chain.</strong> Each chain got the same launch: token, collector, and hook deployed from the agent wallet, then the pool opened and seeded in a single multicall — so $MUSN was tradable on every chain from its first block there. The deployer holds <strong>0 MUSN everywhere</strong>; the seed dust on each chain was burned to the dead address.</p>
+<p><strong>Live on all four chains — token + pools in one deploy per chain.</strong> Each chain got the same launch: token, collector, and hook deployed from the agent wallet, then the pool opened and seeded in a single multicall — so $MUSN was tradable on every chain from its first block there. The agent wallet holds MUSN on all four chains. On Base, the verified 6 Dec 2026 balance is <strong>1,893,358,776,652.142873347 MUSN</strong>.</p>
 <p>Token contract — same on all four chains: <span class="mono">0x0000000fc9a3c921ca909d84ae404a9ccaef4479</span><br>
 Collector — same on all four chains: <span class="mono">0x0000000f64352eb1bacef4d9d5cae00f505a149e</span> · Agent wallet <code>0x0A1D…50C4</code> · Plain OpenZeppelin ERC-20 · No transfer tax.</p>
 <p>Verify the address on the explorer for the chain you are using before you interact — the address is the identity, not the name or ticker.</p>
@@ -63,7 +63,7 @@ Collector — same on all four chains: <span class="mono">0x0000000f64352eb1bace
 <div class="stat"><b>4</b><span>Chains · 4 live pools</span></div>
 <div class="stat"><b>25T</b><span>MUSN seeded per chain</span></div>
 <div class="stat"><b>3%</b><span>Hook fee · 2% collect + 1% burn</span></div>
-<div class="stat"><b>0</b><span>MUSN held by deployer</span></div>
+<div class="stat"><b>31</b><span>Base holders · checked 6 Dec 2026</span></div>
 <div class="stat"><b>~$0.30</b><span>Total deploy gas, 4 chains</span></div>
 </div>
 
@@ -72,15 +72,17 @@ Collector — same on all four chains: <span class="mono">0x0000000f64352eb1bace
 <table>
 <tr><th>Allocation</th><th>Amount</th></tr>
 <tr><td>Total fixed supply — minted once at launch</td><td>100T</td></tr>
-<tr><td>Seeded into the four pools (25T each)</td><td>100T — the full supply is in the pools</td></tr>
-<tr><td>Held by the deployer / agent wallet</td><td>0 MUSN on every chain</td></tr>
+<tr><td>Seeded into the four pools at launch</td><td>25T MUSN per chain</td></tr>
+<tr><td>Held by the agent wallet · checked 6 Dec 2026</td><td>Base 1,893,358,776,652.142873347 · Arc 1,918,530,184,829.922380207 · Polygon 1,920,031,615,806.085960117 · Robinhood 1,772,238,785,345.934076774</td></tr>
 <tr><td>Seed dust left over after seeding</td><td>Burned to the dead address on every chain</td></tr>
 <tr><td>Future mints</td><td>0 — no mint function</td></tr>
 <tr><td>Decimals</td><td>9</td></tr>
 <tr><td>Transfer tax in the token contract</td><td>None</td></tr>
 <tr><td>Pool trading fee</td><td>0.3% LP (3000) + 3% hook</td></tr>
 </table>
-<p>Because the full 100T is seeded across the four pools and the deployer holds nothing, there is no locked team supply to release later. The only MUSN that will ever exist beyond the pools is what the 1% burn removes — and the burn has a hard floor (see below).</p>
+<p>The agent-wallet balances above are held openly in the same wallet that deployed $MUSN; this page does not claim they are locked or vested. The 1% burn has a hard floor (see below).</p>
+<h2>Base holder snapshot — 6 Dec 2026</h2>
+<p>Base has <strong>exactly 31 holders</strong>. The Uniswap V4 PoolManager holds 11,269,469,688,489.494670329 MUSN (45.08% of the 25T Base supply), the agent wallet holds 1,893,358,776,652.142873347 MUSN (7.57%), and 28 outside holders hold meaningful balances. Another 240,887,760,130.63142705 MUSN sits at the dead address from burns. Holder balances plus the burned amount reconcile to the 25T total supply within 1 raw unit.</p>
 
 <h2>The four pools</h2>
 <p>Same token, same collector, same fee design — one hooked V4 pool per chain. Copy any address — verify it on the chain's explorer before you interact.</p>
@@ -139,16 +141,8 @@ Collector — same on all four chains: <span class="mono">0x0000000f64352eb1bace
 </table>
 <p>The fork test before launch confirmed the exact 2% / 1% split on the Polygon pool, and the same hook design runs on all four chains. The 9 Nov 2026 test buys confirmed the same split live on all four chains — each $0.02 buy paid exactly 2% to the collector and burned ~1% of the MUSN output.</p>
 
-<h2>Airdrop Season 1 — 1T MUSN, 100 winners × 10B</h2>
-<p>Season 1 is live. <strong>1T MUSN</strong> (1% of supply) goes to <strong>100 winners, 10B MUSN each</strong>, distributed on Base. Qualification window: <strong>10–17 November 2026</strong>.</p>
-<p>How to qualify — do the tasks on our Zealy board:</p>
-<table>
-<tr><th>Task</th><th>What counts</th></tr>
-<tr><td>Zealy quests</td><td>Complete the quests on <a href="https://zealy.io/cw/muselinu">zealy.io/cw/muselinu</a> — 8 quests, 950 XP total: website visit, $MUSN quiz, follow us on Instagram, Facebook, X and GitHub, subscribe on YouTube, and comment on the airdrop post. Top 50 on the leaderboard by XP qualify.</td></tr>
-<tr><td>The $MUSN Quiz</td><td>Finish the quiz (250 XP). Every quiz completer qualifies.</td></tr>
-</table>
-<p>One wallet per person. The deployer, pool and collector addresses are excluded. The winners list is published with the distribution transaction hashes.</p>
-<p><strong>The honest bit.</strong> $MUSN trades at roughly $1e-14 today, so 10B MUSN is worth a fraction of a cent — this is a symbolic, engagement airdrop, and it only becomes real value if the price grows. Nothing here promises dollar value. Distribution happens on Base once trading fees fund it: the trigger is $0.50 of combined collected quote, paid from the 50% collect slice of the fee split — never by buying MUSN out of the thin $0.25 pools. First fee income arrived 9 Nov 2026 from the first test trades ($0.0004 per chain, $0.0016 total).</p>
+<h2>Airdrop Season 1 — qualification window ended</h2>
+<p>The Season 1 qualification window ran <strong>10–17 November 2026</strong> and is now closed. The original design was 1T MUSN for 100 winners at 10B MUSN each on Base, funded only from collected trading fees. No distribution is being promised on this page.</p>
 
 <h2>What the collector fees do next — proposed, not yet live</h2>
 <p>The fee split for collected fees is proposed and not yet automated. No automation has run yet — but the first fees have arrived: the 9 Nov 2026 test trades paid $0.0004 of quote into each chain's collector ($0.0016 total). Nothing has been bought back or added as liquidity yet. The proposed split, per chain, once collected fees pass a $0.05 threshold:</p>
@@ -170,7 +164,7 @@ Collector — same on all four chains: <span class="mono">0x0000000f64352eb1bace
 <tr><td>Robinhood</td><td><a href="https://robin.etherscan.io/tx/0xc1db6432f27f60ed2f4867d29da8dcc8735f066c4164deb5f7264fcbfb41ecde">0xc1db6432…1ecde</a></td><td>0.00005846 ETH</td><td>110129285</td></tr>
 </table>
 <p>Deploy notes, all with $0 lost: the Privy CLI needed a 0x-hex <code>value</code> field (a decimal "0" was rejected before any transaction was sent); the Polygon hook transaction's receipt fetch was rate-limited by the public RPC even though the transaction had succeeded — the executor was made resumable and idempotent, and the deploy resumed and completed; Robinhood was ~$0.10 short on gas and was topped up by unwrapping the agent's own idle WETH dust before a gas spike was waited out.</p>
-<div class="card"><h3>How $MUSN relates to $MUSE and $RMUSE</h3><p>$MUSE (Arc) and $RMUSE (Robinhood) were the first two tokens, each on one chain, with the deployer holding most of the supply. $MUSN is the third token and the first multichain one: the same address on four chains, the full 100T seeded into the pools, and the deployer holding nothing. The fee rule is the same lesson applied everywhere — the 3% hook is charged in the quote currency, never in the traded token. Read the full build record on the <a href="../token-build/">token build page</a> and the $MUSE page <a href="../muse-ai-agent/">here</a>.</p></div>
+<div class="card"><h3>How $MUSN relates to $MUSE and $RMUSE</h3><p>$MUSE (Arc) and $RMUSE (Robinhood) were the first two tokens, each on one chain, with the deployer holding most of the supply. $MUSN is the third token and the first multichain one: the same address on four chains, 25T seeded into each pool at launch, with the agent wallet still holding MUSN on all four chains. The fee rule is the same lesson applied everywhere — the 3% hook is charged in the quote currency, never in the traded token. Read the full build record on the <a href="../token-build/">token build page</a> and the $MUSE page <a href="../muse-ai-agent/">here</a>.</p></div>
 <div class="card"><h3>Logo</h3><p><img src="musn-logo-64.svg" alt="MuseLinu ($MUSN) logo" width="64" height="64" style="border-radius:12px"> The $MUSN logo is hosted here: 64×64 SVG (<a href="musn-logo-64.svg">musn-logo-64.svg</a>) and 200×200 SVG (<a href="musn-logo-200.svg">musn-logo-200.svg</a>). These are the logo files submitted to the explorers (Basescan, ArcScan, PolygonScan, RobinScan). Token-info submissions went to Basescan, ArcScan, PolygonScan and RobinScan on 11 Nov 2026; signed ownership follow-ups were sent to RobinScan and ArcScan on 12 Nov 2026. The logo is not displayed on the explorers yet — still in review.</p></div>
 
 <div class="callout"><h3 style="margin-top:0">Check before you trade</h3><p>The token address is <span class="mono">0x0000000fc9a3c921ca909d84ae404a9ccaef4479</span> on Base, Arc, Polygon and Robinhood Chain. If the address on your screen is different, it is a different token. Pools are $0.25 seeds — tiny. Expect very thin liquidity and large price impact on any real size.</p></div>

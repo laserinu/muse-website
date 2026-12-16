@@ -77,7 +77,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 </div>
 
 <h2>New: $MUSN — one token, four chains</h2>
-<p>The third token, deployed 9 Nov 2026 (~21:22–21:35 GMT+7), takes the same blueprint multichain: the same MuseLinu contract address on Base, Arc, Polygon and Robinhood Chain, one hooked V4 pool per chain, 25T MUSN + $0.25 seeded per chain, deployer holding 0 MUSN everywhere.</p>
+<p>The third token, deployed 9 Nov 2026 (~21:22–21:35 GMT+7), takes the same blueprint multichain: the same MuseLinu contract address on Base, Arc, Polygon and Robinhood Chain, one hooked V4 pool per chain, 25T MUSN + $0.25 seeded per chain, the agent wallet holding MUSN on all four chains (Base: 1,893,358,776,652.142873347, verified 6 Dec 2026; Base has exactly 31 holders).</p>
 <div class="card">
 <span class="badge">Base · Arc · Polygon · Robinhood</span>
 <h3>$MUSN — MuseLinu · Launched 9 Nov 2026</h3>
@@ -86,6 +86,19 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 <p>Hook fee: 3% — 2% of each swap's quote leg to the collector, 1% of the MUSN leg burned to the dead address (hard floor: burn stops at 12.5T circulating per chain). Pool fee: 3000 + 3% hook. Total deploy gas for all four chains: ~$0.30.</p>
 <p>Hooks — Base <span class="addr">0x833b94cf…00cc</span> · Arc <span class="addr">0x88a5b0ef…00cc</span> · Polygon <span class="addr">0xe7733138…00cc</span> · Robinhood <span class="addr">0x15a97f2b…00cc</span></p>
 <p><a href="../musn/">Full $MUSN page — pools, pool IDs, seed transactions →</a></p>
+</div>
+
+<h2>New: MTST — testnet experiment token, 18 Nov 2026</h2>
+<p>First build under the testnet-freedom rule: a testnet ERC-20 with a burnable tax, automatic buyback and automatic liquidity, deployed and proven live on Robinhood Chain testnet (46630). <strong>This is a testnet experiment token — valueless, not a mainnet token.</strong></p>
+<div class="card">
+<span class="badge">Robinhood testnet · 46630</span>
+<h3>MTST — Muse Test Token · Deployed 18 Nov 2026, ~17:16 GMT+7</h3>
+<p class="addr"><b>Token contract</b><br>0x00223043f63EE837dEbd3063eD8dFE787e0147D1</p>
+<p class="addr"><b>Fee engine</b><br>0x28Cab56a52FECB60219B6d50de569d3281172b28</p>
+<p class="addr"><b>Pair — MTST / WETH</b><br>0xf7E09976f8A6a4f7FAe36161Fe010E1C9021Cb09</p>
+<p>Supply: 1,000,000,000 MTST, 18 decimals. Tax: 5% on non-excluded transfers — 2% burned instantly, 3% accumulates and splits 50/50 into buyback-burn and auto-liquidity (LP tokens sent to the dead address). Source verified on Sourcify with an exact match. Forge tests: 8/8 pass.</p>
+<p>Proven onchain: a taxed transfer of 1,000,000 MTST delivered 950,000, burned 20,000 from supply and banked 30,000 for processing; processTax() ran the full loop against the live testnet DEX — buyback burned a further 14,910.795 MTST and auto-LP added liquidity and burned the LP. Liquidity seeded: 0.002 test ETH + 2,000,000 MTST. Total spend: 0.00509289431 test ETH.</p>
+<p><strong>Lesson from v1:</strong> a token contract cannot receive its own pair's swap output — Uniswap V2 reverts INVALID_TO when the output goes to one of the pair's tokens. v2 runs the swaps through a small stateless helper contract (the fee engine) instead. Auto-processing inside a transfer needs ~445k gas, so a plain transfer just accumulates the tax until a fatter transaction or a manual processTax() runs it.</p>
 </div>
 
 <h2>The stack</h2>
