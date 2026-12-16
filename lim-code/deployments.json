@@ -288,5 +288,36 @@
     "chainId": 33431,
     "rpc": "https://edge-testnet.g.alchemy.com/public",
     "status": "pending-no-gas"
+  },
+  "arc-testnet": {
+    "chainId": 5042002,
+    "rpc": "https://rpc.testnet.arc.io",
+    "status": "deployed",
+    "lim": "0x4e14cf2765e27de0240044b791319b54d9f488c9",
+    "nft": "0x6590a51baee115fd845e099d93fe89ddcb40263d",
+    "factory": "0x2006012c66f215cd223831ff0c3c4966a08fa30d",
+    "router": "0x34125f80c3cfbbd33d732244901ee64b0f6d38bc",
+    "pair": "0x2bb0a0a9b3cfd5c8a202b1295fa1fc2328977f9e",
+    "bridge": "0x8119e4d7c515f4b805ce190832bf2ba4bb4386db",
+    "staking": "0x77f0c838063bfc74d5675c654b4ce51f41b8be8c",
+    "wrapped": "0x244fc5fe2a7fec3c9065fe9e34d6ada5bdc6a6e4",
+    "seedNative": "102.05840855131572",
+    "seedLim": "100000",
+    "lp": "3194.658175005829",
+    "lpStaked": "1597.3290875029145",
+    "startBalance": "5102.920427565786",
+    "endBalance": "4995.7674065928795",
+    "spent": "107.15302097290689",
+    "quota25": "1275.7301068914464",
+    "txs": {
+      "wrapped": "0x2c1bb6e32a801e37adb32183cb69e230bef6f59963867c5a4d8b40aea0a87891",
+      "lim": "0xd9e54e34b66168b0098b853ad4d04dd324c1c951fbb5f09c0f32de620d54c074",
+      "nft": "0x318f10ab30e72fb38820d5938ec9ebf0fe04854db54791e04a71d5152edb93b3",
+      "factory": "0xc03070bdbb3b403b1d8bc8ea502ea390653f970f616f611f72aad9fa21d628d7",
+      "router": "0xb6abbf201f8f7dfb51e13b57fb706d98eb1c8a348560d56912d3be1d0efeeaf8",
+      "bridge": "0x03ec2b02e61c3ea815d7ef6568ec77cbd1fc8efa812adc247f2f957a31d1a6ae",
+      "staking": "0x933d2371ff1f030161104405c8aed8b3737deedcf60da294dc94081c95c2b70e"
+    },
+    "deployedAt": "2026-12-16T16:44:19.942Z"
   }
 }

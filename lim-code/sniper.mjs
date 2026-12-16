@@ -3,7 +3,8 @@
 //
 // Alternates tiny buys (swapExactETHForTokens) and sells of most of the LIM
 // bought (swapExactTokensForETH) against our own UniswapV2-style pool on each
-// deployed testnet, non-stop, until the per-chain quota is hit or Ctrl-C.
+// deployed testnet, non-stop, inside a 25% net quota per chain, NO daily
+// target/cap (user clarified 2026-12-16 23:35 GMT+7).
 //
 // SAFETY MODEL
 // - Hard allowlist: only the 22 rotation testnet chain IDs below. Any other
@@ -12,9 +13,11 @@
 // - Quota: per chain, NET spend (buys + gas - sell proceeds) is hard-capped
 //   at 25% of the native balance at first sniper start. startBalance/cap/
 //   spent are persisted in state.json, so restarts resume the same cap and
-//   spent total — a restart can never re-anchor or reset the cap. To
-//   deliberately re-anchor (operator decision only), remove that chain's
-//   entry from state.json while the sniper is stopped.
+//   spent total — a restart can never re-anchor or reset the cap. There is
+//   NO daily target/cap: it runs non-stop until the 25% quota is reached.
+//   Chains whose cap fields were stripped during the brief 2026-12-16
+//   uncapping are restored to their exact original caps (LEGACY_CAPS below,
+//   from the pre-uncap logs); spent accumulated meanwhile still counts.
 // - Every leg is simulated with eth_call and quoted via getAmountsOut with
 //   5% slippage minOut before sending. Approvals are exact-amount, to the
 //   router only, never unlimited. Only LIM bought by this sniper (tracked as
@@ -57,7 +60,7 @@ const TESTNETS = {
   'sonic-testnet': 14601, 'sei-testnet': 1328, 'plume-testnet': 98867,
   'xlayer-testnet': 1952, 'cronos-testnet': 338, 'hyperevm-testnet': 998,
   'xdc-apothem': 51, 'edge-testnet': 33431, 'litvm': 4441,
-  'dogeos-testnet': 6281971,
+  'dogeos-testnet': 6281971, 'arc-testnet': 5042002,
 };
 const ALLOW = new Set(Object.values(TESTNETS));
 const KEY_BY_ID = Object.fromEntries(Object.entries(TESTNETS).map(([k, v]) => [v, k]));
@@ -65,7 +68,6 @@ const KEY_BY_ID = Object.fromEntries(Object.entries(TESTNETS).map(([k, v]) => [v
 const MAINNET = new Set([1, 10, 56, 137, 8453, 42161, 43114, 5042, 4663, 59144,
   130, 480, 146, 1329, 196, 25, 999, 50, 42220, 57073, 324, 534352, 81457]);
 
-const QUOTA_NUM = 25n, QUOTA_DEN = 100n; // hard cap: 25% of start balance, net
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : d; };
@@ -86,6 +88,20 @@ const SLIPPAGE_BPS = BigInt(opt('slippage-bps', '500')); // 5% minOut
 const SELL_BPS = BigInt(opt('sell-bps', '9900'));      // sell 99% of LIM bought
 const DELAY_MS = parseInt(opt('delay-ms', '1000'), 10);
 const MAX_FAILS = parseInt(opt('max-fails', '10'), 10);
+const QUOTA_NUM = 25n, QUOTA_DEN = 100n; // hard cap: 25% of start balance, net
+// Exact original caps (wei) for the 8 chains live before the brief uncapping
+// on 2026-12-16; used only to restore stripped cap/startBalance, never to
+// reset spent. startBalance = cap * 4.
+const LEGACY_CAPS = {
+  'base-sepolia': '2431033718615161',
+  'eth-sepolia': '21579262354078813',
+  'xlayer-testnet': '48937143716857187',
+  'celo-sepolia': '96483904999999995',
+  'litvm': '85357908846350000',
+  'xdc-apothem': '243211174531250009068',
+  'cronos-testnet': '11165864776562498761',
+  'dogeos-testnet': '9987521447446040312',
+};
 
 const sleep = ms => new Promise(s => setTimeout(s, ms));
 const fmt = wei => (Number(wei) / 1e18).toFixed(18); // plain decimal, native token
@@ -309,14 +325,27 @@ async function initChain(dep, state) {
   if (st && st.chainId !== dep.chainId) {
     rt.stopped = true; rt.stopReason = `state chainId ${st.chainId} != deployment ${dep.chainId}, refusing`; return rt;
   }
-  if (!st || (BigInt(st.startBalance) === 0n && BigInt(st.spent) === 0n && balance > 0n)) {
-    // First start (or first funding): anchor the 25% cap. Dry-run anchors in
-    // memory only — it must never write state.
+  if (!st) {
+    // First start: anchor the 25% cap on the current native balance.
     st = {chainId: dep.chainId, startBalance: balance.toString(),
       cap: (balance * QUOTA_NUM / QUOTA_DEN).toString(), spent: '0',
-      nextSide: 'buy', limPending: '0', trades: 0, startedAt: new Date().toISOString()};
+      nextSide: 'buy', limPending: '0', trades: 0,
+      startedAt: new Date().toISOString()};
     if (!DRY) { state.chains[dep.key] = st; saveState(state); }
   }
+  if (!st.cap || !st.startBalance) {
+    // Restore exact original cap if stripped (brief uncapping 2026-12-16);
+    // spent is untouched and keeps counting. Unknown chains anchor now.
+    if (LEGACY_CAPS[dep.key]) {
+      st.cap = LEGACY_CAPS[dep.key];
+      st.startBalance = (BigInt(st.cap) * 4n).toString();
+    } else {
+      st.startBalance = balance.toString();
+      st.cap = (balance * QUOTA_NUM / QUOTA_DEN).toString();
+    }
+    if (!DRY) { state.chains[dep.key] = st; saveState(state); }
+  }
+  st.spent ??= '0'; st.nextSide ??= 'buy'; st.limPending ??= '0'; st.trades ??= 0;
   rt.st = st;
   log({chain: dep.key, chainId: dep.chainId, event: 'init', balance: fmt(balance),
     startBalance: fmt(BigInt(st.startBalance)), cap: fmt(BigInt(st.cap)),
@@ -331,13 +360,16 @@ function stopChain(rt, reason) { rt.stopped = true; rt.stopReason = reason; log(
 
 async function doBuy(rt, state) {
   const {dep, st} = rt;
-  const cap = BigInt(st.cap), spent = BigInt(st.spent), remaining = cap - spent;
+  const spent = BigInt(st.spent);
+  const cap = BigInt(st.cap), remaining = cap - spent;
   const balance = BigInt(await rpc(dep.rpc, 'eth_getBalance', [WALLET, 'latest']));
+  if (balance <= 0n) { stopChain(rt, 'zero native balance'); return; }
+  if (remaining <= 0n) { stopChain(rt, 'quota cap reached'); return; }
   // Tiny buy: 0.1% of balance, and never more than 5% of remaining quota.
   let buyAmt = balance * BUY_BPS / 10000n;
   const quotaSlice = remaining / 20n;
   if (buyAmt > quotaSlice) buyAmt = quotaSlice;
-  if (buyAmt <= 0n || remaining <= 0n) { stopChain(rt, 'quota cap reached'); return; }
+  if (buyAmt <= 0n) { stopChain(rt, 'quota cap reached'); return; }
   let plan = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const q = await quote(dep.rpc, dep.router, buyAmt, [dep.wrapped, dep.lim]);
@@ -349,10 +381,11 @@ async function doBuy(rt, state) {
       + pathWords([dep.wrapped, dep.lim]);
     await ethCall(dep.rpc, dep.router, data, buyAmt); // simulate; revert = no send
     const est = await estimateCost(dep, dep.router, buyAmt, data);
-    if (spent + buyAmt + est.cost <= cap) { plan = {buyAmt, minOut, data, est}; break; }
+    if (spent + buyAmt + est.cost <= cap && buyAmt + est.cost < balance) { plan = {buyAmt, minOut, data, est}; break; }
     const shrunk = remaining - est.cost; // shrink buy to fit hard cap, re-quote once
     if (shrunk <= 0n) { stopChain(rt, 'quota cap: remaining quota cannot cover gas'); return; }
-    buyAmt = shrunk;
+    buyAmt = shrunk < balance ? shrunk : balance - est.cost - 1n;
+    if (buyAmt <= 0n) { stopChain(rt, 'insufficient native balance for buy + gas'); return; }
   }
   if (!plan) { stopChain(rt, 'quota cap reached'); return; }
   if (DRY) {
@@ -386,7 +419,8 @@ async function doBuy(rt, state) {
 
 async function doSell(rt, state) {
   const {dep, st} = rt;
-  const cap = BigInt(st.cap), spent = BigInt(st.spent);
+  const cap = BigInt(st.cap);
+  const spent = BigInt(st.spent);
   const pending = BigInt(st.limPending);
   if (pending <= 0n) { st.nextSide = 'buy'; persist(rt, state); log({chain: rt.key, event: 'sell skipped, no sniper-bought LIM pending'}); return; }
   const limBal = await balanceOf(dep.rpc, dep.lim);
@@ -418,8 +452,10 @@ async function doSell(rt, state) {
     sellEst = await estimateCost(dep, dep.router, 0n, data);
     estTotal += sellEst.cost;
   }
-  // Hard cap on projected net: spent + gas - guaranteed proceeds (minOut).
-  if (spent + estTotal - minOut > cap) { stopChain(rt, 'quota cap: sell gas would breach cap'); return; }
+  // Quota: a sell reduces net spent, so it is allowed even at/over cap
+  // (it is the way back under). Only require balance can cover gas.
+  const nativeBal = BigInt(await rpc(dep.rpc, 'eth_getBalance', [WALLET, 'latest']));
+  if (nativeBal <= estTotal) { stopChain(rt, 'insufficient native balance for sell gas'); return; }
   if (DRY) {
     log({chain: rt.key, side: 'sell', planned: true, limIn: sellAmt.toString(),
       minOut: fmt(minOut), needApprove, estGasCost: fmt(estTotal),
@@ -457,9 +493,8 @@ async function doSell(rt, state) {
   persist(rt, state);
   log({chain: rt.key, side: 'sell', hash, status: r.status, limIn: sellAmt.toString(),
     proceeds: fmt(proceeds > 0n ? proceeds : 0n), minOut: fmt(minOut), gasCost: fmt(cost),
-    netDelta: fmt(cost - (proceeds > 0n ? proceeds : 0n)), spent: fmt(BigInt(st.spent)),
-    cap: fmt(cap), remaining: fmt(cap - BigInt(st.spent))});
-  if (BigInt(st.spent) > cap) stopChain(rt, 'quota cap exceeded, stopping');
+    netDelta: fmt(cost - (proceeds > 0n ? proceeds : 0n)), spent: fmt(BigInt(st.spent)), cap: fmt(cap),
+    remaining: fmt(cap - BigInt(st.spent))});
 }
 
 async function doLeg(rt, state) {
@@ -491,7 +526,7 @@ try {
   log({event: 'start', mode: DRY ? 'dry-run' : 'live', once: ONCE,
     chains: runtimes.filter(r => !r.stopped).map(r => r.key),
     stopped: runtimes.filter(r => r.stopped).map(r => r.key + ': ' + r.stopReason)});
-  // Non-stop round-robin: one leg per active chain per round. Quota-hit or
+  // Non-stop round-robin: one leg per active chain per round. Zero-balance or
   // repeatedly failing chains stop; the rest keep going.
   while (!stopping) {
     const active = runtimes.filter(r => !r.stopped);
@@ -521,7 +556,8 @@ try {
     }
   }
   const summary = runtimes.map(r => ({chain: r.key, stopped: r.stopped, reason: r.stopReason || undefined,
-    spent: r.st ? fmt(BigInt(r.st.spent)) : undefined, cap: r.st ? fmt(BigInt(r.st.cap)) : undefined,
+    spent: r.st ? fmt(BigInt(r.st.spent)) : undefined,
+    cap: r.st && r.st.cap ? fmt(BigInt(r.st.cap)) : undefined,
     trades: r.st ? r.st.trades : undefined}));
   log({event: 'done', summary});
 } finally {

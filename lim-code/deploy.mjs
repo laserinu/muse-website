@@ -28,6 +28,7 @@ const CHAINS=[
  {key:'edge-testnet',id:33431,rpc:'https://edge-testnet.g.alchemy.com/public',wsym:'WEDGE',wname:'Wrapped EDGE'},
  {key:'litvm',id:4441,rpc:'https://rpc.testnet.liteforge.zeeve.net/',wsym:'WzkLTC',wname:'Wrapped zkLTC'},
  {key:'dogeos-testnet',id:6281971,rpc:'https://rpc.testnet.dogeos.com/',wsym:'WDOGE',wname:'Wrapped DOGE'},
+ {key:'arc-testnet',id:5042002,rpc:'https://rpc.testnet.arc.io',wsym:'WUSDC',wname:'Wrapped USDC'},
 ];
 const ALLOW=new Set(CHAINS.map(c=>c.id));
 const depPath=path.join(DIR,'deployments.json');
