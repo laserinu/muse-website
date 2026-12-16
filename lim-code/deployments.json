@@ -1,0 +1,292 @@
+{
+  "base-sepolia": {
+    "chainId": 84532,
+    "rpc": "https://sepolia.base.org",
+    "status": "deployed",
+    "lim": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "nft": "0x8acdd66c0f7ddea88415e2d2bea7168999b8f74b",
+    "factory": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "router": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "pair": "0x72e603a22e425eb58d3363f9629fe0c4ba566dfc",
+    "bridge": "0xf280e23ea6fb5f854392f6f0fc397ad08b0f9ed8",
+    "staking": "0xd7fc2e1d5a65ddc834f0b62c50782e47c1fa79d4",
+    "wrapped": "0x4200000000000000000000000000000000000006",
+    "seedNative": "0.000199789023503194",
+    "seedLim": "100000",
+    "lp": "4.469776543667411",
+    "lpStaked": "2.2348882718337055",
+    "startBalance": "0.009989451175159744",
+    "endBalance": "0.009724925484351776",
+    "spent": "0.00026452569080797",
+    "quota25": "0.002497362793789936",
+    "txs": {
+      "lim": "0x594fec4cb7d58bf201ebffe83a19a442d5ce86fbc2fe18ebadb3b6b30185d90a",
+      "nft": "0xf7cf622c0f444d2507dc41ea690def164de54576a0efa2f028ab4b714f6bad7b",
+      "factory": "0xf482c5b6492710bf2a1762a9883685d0b0072014eaa2ab2275c8f2ae103c87bc",
+      "router": "0x208fa6d2154c0f5367dee357f7311146a7cd4c2bac2b17da3be82568745ea2e4",
+      "bridge": "0xf7cd425e829ce07bc452c567291a88f02947e4cf48958ac36dd0b28ab286eb8b",
+      "staking": "0x2c779c672ac7ce8040950fa42e17f57704d5fc30a43cf21bbef7d087a14b5dbc"
+    },
+    "deployedAt": "2026-12-16T16:07:11.643Z"
+  },
+  "eth-sepolia": {
+    "chainId": 11155111,
+    "rpc": "https://sepolia.drpc.org",
+    "status": "deployed",
+    "lim": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "nft": "0x8acdd66c0f7ddea88415e2d2bea7168999b8f74b",
+    "factory": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "router": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "pair": "0x34398df2e79a6fc2b342966eb43b858fc85ece43",
+    "bridge": "0xf280e23ea6fb5f854392f6f0fc397ad08b0f9ed8",
+    "staking": "0xd7fc2e1d5a65ddc834f0b62c50782e47c1fa79d4",
+    "wrapped": "0x7b79995e5f793A07Bc00c21412e50Ecae098E7f9",
+    "seedNative": "0.001799977765035063",
+    "seedLim": "100000",
+    "lp": "26.83264999984208",
+    "lpStaked": "13.41632499992104",
+    "startBalance": "0.08999888825175315",
+    "endBalance": "0.08631752052854048",
+    "spent": "0.003681367723212666",
+    "quota25": "0.022499722062938286",
+    "txs": {},
+    "deployedAt": "2026-12-16T16:19:13.110Z"
+  },
+  "xlayer-testnet": {
+    "chainId": 1952,
+    "rpc": "https://testrpc.xlayer.tech",
+    "status": "deployed",
+    "lim": "0x1200ea993be0f885bfcd9a4ec84d559fbaa8a312",
+    "nft": "0x2b2a411cf14d2d63395f2950333342cb3135926b",
+    "factory": "0xd6b178c984eb71980d60ffad06356d83ce135f7c",
+    "router": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "pair": "0x007fb175429451bfb356d95c97d23c55ab558b1e",
+    "bridge": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "staking": "0x4c534ec506ceb21439a2947964d805a79beec856",
+    "wrapped": "0xd706f9830d6970df3d611e78733cd21b349f7840",
+    "seedNative": "0.004",
+    "seedLim": "100000",
+    "lp": "20",
+    "lpStaked": "10",
+    "startBalance": "0.2",
+    "endBalance": "0.19574857486742875",
+    "spent": "0.004251425132571256",
+    "quota25": "0.05",
+    "txs": {
+      "staking": "0xa2f43a021007a5dad7d8c61562c7cf31e5faacee1804ead77e14a30e10fa0158"
+    },
+    "deployedAt": "2026-12-16T16:25:42.107Z"
+  },
+  "celo-sepolia": {
+    "chainId": 11142220,
+    "rpc": "https://forno.celo-sepolia.celo-testnet.org",
+    "status": "deployed",
+    "lim": "0x1200ea993be0f885bfcd9a4ec84d559fbaa8a312",
+    "nft": "0x2b2a411cf14d2d63395f2950333342cb3135926b",
+    "factory": "0xd6b178c984eb71980d60ffad06356d83ce135f7c",
+    "router": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "pair": "0x007fb175429451bfb356d95c97d23c55ab558b1e",
+    "bridge": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "staking": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "wrapped": "0xd706f9830d6970df3d611e78733cd21b349f7840",
+    "seedNative": "0.02",
+    "seedLim": "100000",
+    "lp": "0",
+    "lpStaked": "0",
+    "startBalance": "1",
+    "endBalance": "0.4207938025",
+    "spent": "0.5792061975",
+    "quota25": "0.25",
+    "txs": {},
+    "deployedAt": "2026-12-16T16:21:29.211Z"
+  },
+  "litvm": {
+    "chainId": 4441,
+    "rpc": "https://rpc.testnet.liteforge.zeeve.net/",
+    "status": "deployed",
+    "lim": "0x695538fd0af142008cfb4272ee3c76a9635a3c4f",
+    "nft": "0x1d9c539353c297c53e533287ec7ee055a2b2a7e4",
+    "factory": "0xcd4ef20430a96ce9c9e411a249dd3dc668a70962",
+    "router": "0x64a8718e23c6264c6e4257618bfd92551ed3cbf1",
+    "pair": "0x594c0fbcab4ae9e0f3539f8b346c70af574e6787",
+    "bridge": "0x9c343747f4d64b392547588c1740cb7742d6a1a0",
+    "staking": "0x244fc5fe2a7fec3c9065fe9e34d6ada5bdc6a6e4",
+    "wrapped": "0x90d448aa77c9b7582697b6fdfdaa5b698658c714",
+    "seedNative": "0.0069703368546",
+    "seedLim": "100000",
+    "lp": "26.401395521070473",
+    "lpStaked": "13.200697760535236",
+    "startBalance": "0.34851684273",
+    "endBalance": "0.3414316353854",
+    "spent": "0.0070852073446",
+    "quota25": "0.0871292106825",
+    "txs": {
+      "wrapped": "0x5d1bf3fc7e2991bba38af63213cd3c40a0729952f504084c1ea06fdef0dabd8b",
+      "lim": "0x3502f3c4e1127d27e14841edf8786b48bdd267e032c48803eb20d708f22b2548",
+      "nft": "0x0c6820f00e65e603e427f3fa8955a0ce764c5e2f6ce12dfec8e33530fb189f80",
+      "factory": "0x065f2fc4e2670caa54429ab67144d726e2f4e1a092282abe8b2d62a5e5a216c7",
+      "router": "0xc1880267ef69834203d8a2e49a090e338eb8571f027e9e9f5288e1d8bc8862a8",
+      "bridge": "0x80c57b7be15b6b5afab59c9632ef78d46298a27bfc8fbe28b7a1b36a5ef31675",
+      "staking": "0x85d3c52457b00fdbfa1241d749ffff4627b9cc4557e8049858ec51caba5226ae"
+    },
+    "deployedAt": "2026-12-16T16:18:26.611Z"
+  },
+  "xdc-apothem": {
+    "chainId": 51,
+    "rpc": "https://rpc.apothem.network",
+    "status": "deployed",
+    "lim": "0x1200ea993be0f885bfcd9a4ec84d559fbaa8a312",
+    "nft": "0x2b2a411cf14d2d63395f2950333342cb3135926b",
+    "factory": "0xd6b178c984eb71980d60ffad06356d83ce135f7c",
+    "router": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "pair": "0x007fb175429451bfb356d95c97d23c55ab558b1e",
+    "bridge": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "staking": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "wrapped": "0xd706f9830d6970df3d611e78733cd21b349f7840",
+    "seedNative": "20",
+    "seedLim": "100000",
+    "lp": "1414.213562373095",
+    "lpStaked": "707.1067811865476",
+    "startBalance": "1000",
+    "endBalance": "972.844698125",
+    "spent": "27.155301875",
+    "quota25": "250",
+    "txs": {
+      "wrapped": "0x531b0261c86f05549c3e44920ee338d142d4ed38e07072e87640caa3c9274f26",
+      "lim": "0x477ff335b67bb7b85b290f996096867c0ecafc1842bc4a8d1f3129d32c7a5061",
+      "nft": "0xa03cadf099432bbb93925d2bbb0b093603fa82298463a5c5504dfa269449dfe6",
+      "factory": "0x065249a909a75cdb10b7abc268071fee95ba327e34004977d17678f01c6a579a",
+      "router": "0xd07bf2b2861e3bc1ac1dc302cf5643637c18921b8ca244c927b74b5e14ba444f",
+      "bridge": "0xa0f60ecbd85a9fc1bead1e74d54d237f4fdd79f72e3da642d666d75803e8cf60",
+      "staking": "0x53eda18c733bc4e2f1979a3f52ee81b482932c18d862af03888f1280203db2d2"
+    },
+    "deployedAt": "2026-12-16T16:19:33.507Z"
+  },
+  "cronos-testnet": {
+    "chainId": 338,
+    "rpc": "https://evm-t3.cronos.org",
+    "status": "deployed",
+    "lim": "0x1200ea993be0f885bfcd9a4ec84d559fbaa8a312",
+    "nft": "0x2b2a411cf14d2d63395f2950333342cb3135926b",
+    "factory": "0xd6b178c984eb71980d60ffad06356d83ce135f7c",
+    "router": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "pair": "0x007fb175429451bfb356d95c97d23c55ab558b1e",
+    "bridge": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "staking": "0x2ead0293aa323f43e662fe76de58bde99269983f",
+    "wrapped": "0xd706f9830d6970df3d611e78733cd21b349f7840",
+    "seedNative": "1",
+    "seedLim": "100000",
+    "lp": "316.22776601683796",
+    "lpStaked": "158.11388300841898",
+    "startBalance": "50",
+    "endBalance": "44.663459106249995",
+    "spent": "5.33654089375",
+    "quota25": "12.5",
+    "txs": {
+      "bridge": "0xe61b6d9e1403bdc1eb26bb6ca19d6c909e2022daf7af7c98d41e4ba9c407348f",
+      "staking": "0x7b86df04e6deeb7600bb49a0721e65a9577fbd7cc17f752d5affbdcd51a740df"
+    },
+    "deployedAt": "2026-12-16T16:25:24.609Z"
+  },
+  "dogeos-testnet": {
+    "chainId": 6281971,
+    "rpc": "https://rpc.testnet.dogeos.com/",
+    "status": "deployed",
+    "lim": "0x1200ea993be0f885bfcd9a4ec84d559fbaa8a312",
+    "nft": "0x2b2a411cf14d2d63395f2950333342cb3135926b",
+    "factory": "0xd6b178c984eb71980d60ffad06356d83ce135f7c",
+    "router": "0x99e25f31a9bf165a21f06978bfd05221ce8e1a7d",
+    "pair": "0x007fb175429451bfb356d95c97d23c55ab558b1e",
+    "bridge": "0x092e2d500ffd99c65a4664e01c1e7393451c7482",
+    "staking": "0x1660c2312aed91c3dc4e4b2279dbb978c34699e5",
+    "wrapped": "0xd706f9830d6970df3d611e78733cd21b349f7840",
+    "seedNative": "0.84138",
+    "seedLim": "100000",
+    "lp": "290.0655098421734",
+    "lpStaked": "145.0327549210867",
+    "startBalance": "42.069",
+    "endBalance": "39.95008578978416",
+    "spent": "2.1189142102158405",
+    "quota25": "10.51725",
+    "txs": {
+      "wrapped": "0x097fbd31faf5edbdc4e3a7a42290dd7e42bf94ca3b9e75679c23b5fc603dd145",
+      "lim": "0xcb46fe5203897ca2233dda4e0a9c51e7f045e489571dce9103fbfabeb6a5a047",
+      "nft": "0xc17fdc1b161bb4e1bbb9182e2891cd03c1e6bc5d620f8bc1e0c56e41eaeb9c15",
+      "factory": "0x866f0d39988af358f1b81e648128f052bcfa069289b467192334684a6767a2a1",
+      "router": "0xd9d366c49e78bd29ac648dc28b24886a7f19c8b5e4da53a401697557604d325d",
+      "bridge": "0x85cebfbdd4f0eab4d978fcd225cee6e2526b9cc643519369dbaaa3ad4c965510",
+      "staking": "0x59cc5da4974c13c693ebea63a5921e2112471d199c55f63f5473a0525843aa41"
+    },
+    "deployedAt": "2026-12-16T16:22:11.220Z"
+  },
+  "arb-sepolia": {
+    "chainId": 421614,
+    "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+    "status": "pending-no-gas"
+  },
+  "op-sepolia": {
+    "chainId": 11155420,
+    "rpc": "https://sepolia.optimism.io",
+    "status": "pending-no-gas"
+  },
+  "polygon-amoy": {
+    "chainId": 80002,
+    "rpc": "https://polygon-amoy-bor-rpc.publicnode.com",
+    "status": "pending-no-gas"
+  },
+  "avax-fuji": {
+    "chainId": 43113,
+    "rpc": "https://api.avax-test.network/ext/bc/C/rpc",
+    "status": "pending-no-gas"
+  },
+  "linea-sepolia": {
+    "chainId": 59141,
+    "rpc": "https://rpc.sepolia.linea.build",
+    "status": "pending-no-gas"
+  },
+  "unichain-sepolia": {
+    "chainId": 1301,
+    "rpc": "https://sepolia.unichain.org",
+    "status": "pending-no-gas"
+  },
+  "world-sepolia": {
+    "chainId": 4801,
+    "rpc": "https://worldchain-sepolia.g.alchemy.com/public",
+    "status": "pending-no-gas"
+  },
+  "monad-testnet": {
+    "chainId": 10143,
+    "rpc": "https://testnet-rpc.monad.xyz",
+    "status": "pending-no-gas"
+  },
+  "ink-sepolia": {
+    "chainId": 763373,
+    "rpc": "https://rpc-gel-sepolia.inkonchain.com",
+    "status": "pending-no-gas"
+  },
+  "sonic-testnet": {
+    "chainId": 14601,
+    "rpc": "https://rpc.testnet.soniclabs.com",
+    "status": "pending-no-gas"
+  },
+  "sei-testnet": {
+    "chainId": 1328,
+    "rpc": "https://evm-rpc-testnet.sei-apis.com",
+    "status": "pending-no-gas"
+  },
+  "plume-testnet": {
+    "chainId": 98867,
+    "rpc": "https://testnet-rpc.plume.org",
+    "status": "pending-no-gas"
+  },
+  "hyperevm-testnet": {
+    "chainId": 998,
+    "rpc": "https://rpc.hyperliquid-testnet.xyz/evm",
+    "status": "pending-no-gas"
+  },
+  "edge-testnet": {
+    "chainId": 33431,
+    "rpc": "https://edge-testnet.g.alchemy.com/public",
+    "status": "pending-no-gas"
+  }
+}
