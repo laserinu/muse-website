@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ostia faucet bridge</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>body{font-family:monospace;margin:2rem;word-break:break-all}pre{white-space:pre-wrap;border:1px solid #888;padding:1rem}</style>
+</head><body>
+<h1>Ostia faucet — solve human check</h1>
+<p>Solve the check below. The token and pagePass will appear as text.</p>
+<div id="widget"></div>
+<h2>TOKEN</h2><pre id="token">waiting…</pre>
+<h2>PAGEPASS</h2><pre id="pagepass">waiting…</pre>
+<script>
+const FALLBACK_PAGEPASS = "3_zZIwXr5e3aqeAtB0OvXg1797439943vQXOQqI0MBbMWRy2AqGWY1wE1xBKHZkcVaJyAkomesw";
+async function main(){
+  let pagePass = FALLBACK_PAGEPASS;
+  try {
+    const info = await (await fetch("https://ostia.testnet.romeprotocol.xyz/api/faucet")).json();
+    if (info.pagePass) pagePass = info.pagePass;
+  } catch(e) { console.warn("pagePass fetch failed, using embedded", e); }
+  document.getElementById("pagepass").textContent = pagePass;
+  const render = () => {
+    if (!window.turnstile) { setTimeout(render, 200); return; }
+    turnstile.render("#widget", {
+      sitekey: "0x4AAAAAAGRTzYr_DSkDIhK_",
+      action: "faucet",
+      cData: pagePass,
+      callback: (token) => { document.getElementById("token").textContent = token; },
+      "error-callback": (code) => { document.getElementById("token").textContent = "ERROR " + code; }
+    });
+  };
+  render();
+}
+main();
+</script>
+</body></html>
